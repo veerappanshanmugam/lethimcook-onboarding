@@ -7,7 +7,6 @@ preserved in the modernized milestone branch.
 
 import os
 import subprocess
-import sys
 
 import pytest
 
