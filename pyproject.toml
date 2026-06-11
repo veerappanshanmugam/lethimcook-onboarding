@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lethimcook"
+version = "0.1.0"
+description = "A Python library for unit conversions, especially for cooking"
+requires-python = ">=3.13"
+dependencies = ["pydantic>=2.13.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9.0.0", "pytest-cov>=7.1.0"]
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[project.scripts]
+lethimcook = "cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["lethimcook", "cli"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+show_missing = true
