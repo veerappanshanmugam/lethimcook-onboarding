@@ -2,6 +2,7 @@
 
 import pytest
 from lethimcook import convert
+from lethimcook.converter import _convert_temperature
 
 
 class TestVolumeConversions:
@@ -120,3 +121,15 @@ class TestUnitVariations:
         result1 = convert(1, "CUP", "ML")
         result2 = convert(1, "cup", "ml")
         assert abs(result1 - result2) < 0.001
+
+
+class TestConvertTemperatureEdgeCases:
+    """Test the _convert_temperature function's unreachable case _ branches."""
+
+    def test_unknown_from_unit_raises_value_error(self):
+        with pytest.raises(ValueError, match="Unknown temperature unit"):
+            _convert_temperature(0, "unknown_temp_unit", "celsius")
+
+    def test_unknown_to_unit_raises_value_error(self):
+        with pytest.raises(ValueError, match="Unknown temperature unit"):
+            _convert_temperature(0, "celsius", "unknown_temp_unit")

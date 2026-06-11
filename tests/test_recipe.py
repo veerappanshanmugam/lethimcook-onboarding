@@ -112,6 +112,24 @@ class TestRecipeScaling:
         assert len(scaled.ingredients) == 0
 
 
+class TestRecipeValidator:
+    """Test the servings_must_be_positive field validator directly."""
+
+    def test_validator_rejects_zero(self):
+        with pytest.raises(ValueError, match="positive"):
+            from lethimcook.recipe import Recipe as _Recipe
+            _Recipe.servings_must_be_positive(0)
+
+    def test_validator_rejects_negative(self):
+        with pytest.raises(ValueError, match="positive"):
+            from lethimcook.recipe import Recipe as _Recipe
+            _Recipe.servings_must_be_positive(-1)
+
+    def test_validator_accepts_positive(self):
+        from lethimcook.recipe import Recipe as _Recipe
+        assert _Recipe.servings_must_be_positive(4) == 4
+
+
 class TestRecipeScalingErrors:
     """Test error handling in recipe scaling."""
 
