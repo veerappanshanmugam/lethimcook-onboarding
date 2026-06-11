@@ -117,17 +117,14 @@ class TestRecipeValidator:
 
     def test_validator_rejects_zero(self):
         with pytest.raises(ValueError, match="positive"):
-            from lethimcook.recipe import Recipe as _Recipe
-            _Recipe.servings_must_be_positive(0)
+            Recipe.servings_must_be_positive(0)
 
     def test_validator_rejects_negative(self):
         with pytest.raises(ValueError, match="positive"):
-            from lethimcook.recipe import Recipe as _Recipe
-            _Recipe.servings_must_be_positive(-1)
+            Recipe.servings_must_be_positive(-1)
 
     def test_validator_accepts_positive(self):
-        from lethimcook.recipe import Recipe as _Recipe
-        assert _Recipe.servings_must_be_positive(4) == 4
+        assert Recipe.servings_must_be_positive(4) == 4
 
 
 class TestRecipeScalingErrors:
