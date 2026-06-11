@@ -38,4 +38,4 @@ class TestCliInvalidQuery:
             main()
         assert exc_info.value.code == 1
         captured = capsys.readouterr()
-        assert "Error" in captured.err or len(captured.err) > 0
+        assert "Error" in captured.err
