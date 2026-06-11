@@ -5,17 +5,11 @@ These are all origin_and_target behaviors — they existed on the `main` branch 
 preserved in the modernized milestone branch.
 """
 
-import os
 import subprocess
 
 import pytest
 
-REPO_DIR = "/l2l/workspace/lethimcook-onboarding"
-PYTHON = "python3.13"
-
-# Ensure /l2l/.local/bin is on PATH so the installed lethimcook package is found
-_env = dict(os.environ)
-_env["PATH"] = "/l2l/.local/bin:" + _env.get("PATH", "/usr/local/bin:/usr/bin:/bin")
+from _helpers import REPO_DIR, PYTHON, _env
 
 
 def run_python(code: str) -> subprocess.CompletedProcess:

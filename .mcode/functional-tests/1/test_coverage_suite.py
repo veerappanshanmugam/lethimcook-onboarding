@@ -9,17 +9,11 @@ This test is target_only — the coverage gate (pytest-cov with fail_under=100) 
 addition in this milestone and has no counterpart in the origin baseline.
 """
 
-import os
 import subprocess
 
 import pytest
 
-REPO_DIR = "/l2l/workspace/lethimcook-onboarding"
-PYTHON = "python3.13"
-
-# Build an env that includes /l2l/.local/bin where pytest was installed
-_env = dict(os.environ)
-_env["PATH"] = "/l2l/.local/bin:" + _env.get("PATH", "/usr/local/bin:/usr/bin:/bin")
+from _helpers import REPO_DIR, PYTHON, _env
 
 
 def run_full_test_suite() -> subprocess.CompletedProcess:
