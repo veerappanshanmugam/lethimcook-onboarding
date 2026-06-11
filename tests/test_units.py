@@ -36,6 +36,26 @@ class TestBaseUnits:
         assert BASE_UNITS[UnitType.COUNT] == "count"
 
 
+class TestUnitTypes:
+    """Test the UNIT_TYPES mapping."""
+
+    def test_volume_unit_type(self):
+        assert UNIT_TYPES["cup"] == UnitType.VOLUME
+
+    def test_weight_unit_type(self):
+        assert UNIT_TYPES["grams"] == UnitType.WEIGHT
+
+    def test_temperature_unit_type(self):
+        assert UNIT_TYPES["celsius"] == UnitType.TEMPERATURE
+
+    def test_count_unit_type(self):
+        assert UNIT_TYPES["count"] == UnitType.COUNT
+
+    def test_all_unit_types_are_unit_type_instances(self):
+        for key, value in UNIT_TYPES.items():
+            assert isinstance(value, UnitType), f"{key!r} maps to {value!r}, not a UnitType"
+
+
 class TestNormalizeUnit:
     """Test the normalize_unit() function."""
 
