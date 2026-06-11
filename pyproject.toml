@@ -12,6 +12,9 @@ dependencies = ["pydantic>=2.13.0"]
 [project.optional-dependencies]
 dev = ["pytest>=9.0.0", "pytest-cov>=7.1.0"]
 
+[tool.setuptools]
+py-modules = ["cli"]
+
 [project.scripts]
 lethimcook = "cli:main"
 
